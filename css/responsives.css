@@ -1,0 +1,519 @@
+/* ========== RESPONSIVE MEJORADO PARA MÓVIL ========== */
+
+/* Tablets y dispositivos medianos */
+@media (max-width: 1024px) {
+    .arcade-machine {
+        width: 90vw;
+    }
+    
+    .nivel-titulo {
+        font-size: 1.8em;
+    }
+    
+    .tabs-container {
+        gap: 8px;
+    }
+    
+    .tab-button {
+        font-size: 1.5em;
+        padding: 12px 30px;
+    }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    /* Index - Pantalla principal */
+    .arcade-machine {
+        width: 95vw;
+        max-width: 100%;
+    }
+    
+    .arcade-screen {
+        padding: 20px 15px;
+    }
+    
+    .arcade-title {
+        font-size: 1.3em;
+        line-height: 1.4;
+    }
+    
+    .arcade-subtitle {
+        font-size: 1.1em;
+    }
+    
+    .xp-container {
+        padding: 15px;
+        margin: 20px 0;
+    }
+    
+    .xp-label {
+        font-size: 0.6em;
+    }
+    
+    .xp-bar {
+        height: 25px;
+    }
+    
+    .xp-text {
+        font-size: 0.6em;
+    }
+    
+    .arcade-menu {
+        gap: 12px;
+    }
+    
+    .arcade-button {
+        font-size: 1.3em;
+        padding: 12px 25px;
+    }
+    
+    .arcade-controls {
+        gap: 12px;
+    }
+    
+    .control-button {
+        width: 45px;
+        height: 45px;
+    }
+    
+    /* Llama mascota */
+    .pixel-llama {
+        width: 80px;
+        height: 95px;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .llama-speech {
+        font-size: 0.5em;
+        top: -40px;
+        left: -60px;
+        padding: 6px 10px;
+    }
+    
+    /* Niveles */
+    .nivel-header {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+    
+    .nivel-titulo {
+        font-size: 1.3em;
+    }
+    
+    .nivel-xp {
+        font-size: 1.2em;
+    }
+    
+    .tabs-container {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .tab-button {
+        font-size: 1.2em;
+        padding: 10px 20px;
+        white-space: nowrap;
+        min-width: auto;
+    }
+    
+    /* Máquina arcade */
+    .arcade-machine-full {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+    
+    .machine-cabinet {
+        padding: 15px;
+        border-width: 5px;
+    }
+    
+    .machine-cabinet::before {
+        height: 15px;
+        width: 90%;
+    }
+    
+    .machine-display {
+        min-height: 350px;
+        border-width: 4px;
+    }
+    
+    .screen-content {
+        padding: 20px 15px;
+        min-height: 350px;
+    }
+    
+    .lesson-pages {
+        min-height: 300px;
+    }
+    
+    .lesson-page h3 {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+    
+    .lesson-page p {
+        font-size: 1.3em;
+        line-height: 1.8;
+    }
+    
+    .lesson-page li {
+        font-size: 1.2em;
+        line-height: 1.8;
+    }
+    
+    .page-indicator {
+        font-size: 1.1em;
+        margin-top: 20px;
+    }
+    
+    .page-dot {
+        width: 12px;
+        height: 12px;
+    }
+    
+    /* Panel de controles */
+    .machine-controls-panel {
+        padding: 20px 15px;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .joystick-container {
+        width: 90px;
+        height: 110px;
+    }
+    
+    .joystick-base {
+        width: 75px;
+        height: 30px;
+    }
+    
+    .joystick-stick {
+        width: 16px;
+        height: 65px;
+        bottom: 22px;
+    }
+    
+    .joystick-ball {
+        width: 35px;
+        height: 35px;
+        top: -20px;
+    }
+    
+    .action-buttons {
+        gap: 15px;
+    }
+    
+    .action-button {
+        width: 60px;
+        height: 60px;
+        font-size: 0.7em;
+        border-width: 4px;
+    }
+    
+    .btn-prev, .btn-next {
+        box-shadow: 0 6px 0 #228B22, 0 8px 20px rgba(127, 255, 0, 0.5);
+    }
+    
+    .btn-prev:active, .btn-next:active {
+        box-shadow: 0 2px 0 #228B22, 0 4px 10px rgba(127, 255, 0, 0.3);
+    }
+    
+    .btn-complete {
+        width: 75px;
+        height: 75px;
+        font-size: 0.65em;
+    }
+    
+    /* Luces de máquina */
+    .machine-lights {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .machine-light {
+        width: 15px;
+        height: 15px;
+    }
+    
+    /* Menú de unidades */
+    .units-menu {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .unit-button {
+        font-size: 1.3em;
+        padding: 15px;
+    }
+    
+    /* Juegos */
+    .games-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .game-card {
+        padding: 20px;
+    }
+    
+    .game-icon {
+        font-size: 3em;
+    }
+    
+    .game-title {
+        font-size: 1.1em;
+    }
+    
+    .game-description {
+        font-size: 1.1em;
+    }
+    
+    /* Examen */
+    .exam-container {
+        padding: 25px 15px;
+        border-width: 4px;
+    }
+    
+    .exam-intro h2 {
+        font-size: 1.3em;
+    }
+    
+    .exam-intro p {
+        font-size: 1.2em;
+    }
+    
+    .exam-start-btn {
+        font-size: 1.5em;
+        padding: 15px 40px;
+    }
+    
+    .exam-question {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+    }
+    
+    .exam-question-header {
+        font-size: 0.8em;
+    }
+    
+    .exam-question-text {
+        font-size: 1.3em;
+    }
+    
+    .exam-option {
+        font-size: 1.2em;
+        padding: 12px 15px;
+    }
+    
+    .exam-option input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .exam-submit-btn {
+        font-size: 1.5em;
+        padding: 15px 40px;
+    }
+    
+    /* Modales */
+    #modalRecords > div,
+    #modalOptions > div {
+        padding: 25px 20px;
+        width: 95%;
+        max-width: 95%;
+    }
+    
+    #modalRecords h2,
+    #modalOptions h2 {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+    }
+    
+    #recordsContent {
+        font-size: 1.3em;
+        line-height: 2;
+    }
+    
+    /* Niveles - selección */
+    .worlds-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 10px;
+    }
+    
+    .world-card {
+        padding: 25px 20px;
+    }
+    
+    .world-icon {
+        font-size: 3.5em;
+    }
+    
+    .world-name {
+        font-size: 1.2em;
+    }
+    
+    .world-description {
+        font-size: 1.2em;
+    }
+    
+    .world-stats {
+        font-size: 1.1em;
+    }
+    
+    .world-units li {
+        font-size: 1em;
+    }
+    
+    /* Back button */
+    .back-button {
+        font-size: 1.2em;
+        padding: 8px 15px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    /* Otros - Cultura */
+    .cultura-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+    }
+    
+    .cultura-card {
+        padding: 20px;
+    }
+    
+    .cultura-icon {
+        font-size: 3.5em;
+    }
+    
+    .cultura-title {
+        font-size: 1.2em;
+    }
+    
+    .content-section {
+        padding: 25px 20px;
+        margin: 20px 10px;
+    }
+    
+    .content-section h2 {
+        font-size: 1.3em;
+    }
+    
+    .content-section p,
+    .content-section li {
+        font-size: 1.2em;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    .arcade-title {
+        font-size: 1.1em;
+    }
+    
+    .arcade-subtitle {
+        font-size: 1em;
+    }
+    
+    .arcade-button {
+        font-size: 1.1em;
+        padding: 10px 20px;
+    }
+    
+    .nivel-titulo {
+        font-size: 1.1em;
+    }
+    
+    .tab-button {
+        font-size: 1em;
+        padding: 8px 15px;
+    }
+    
+    .lesson-page h3 {
+        font-size: 1em;
+    }
+    
+    .lesson-page p,
+    .lesson-page li {
+        font-size: 1.1em;
+    }
+    
+    .action-button {
+        width: 50px;
+        height: 50px;
+        font-size: 0.6em;
+    }
+    
+    .btn-complete {
+        width: 65px;
+        height: 65px;
+    }
+    
+    .exam-start-btn,
+    .exam-submit-btn {
+        font-size: 1.2em;
+        padding: 12px 30px;
+    }
+}
+
+/* Modo horizontal (landscape) en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+    .machine-display {
+        min-height: 300px;
+    }
+    
+    .screen-content {
+        padding: 15px;
+        min-height: 300px;
+    }
+    
+    .lesson-pages {
+        min-height: 250px;
+    }
+    
+    .machine-controls-panel {
+        flex-direction: row;
+        padding: 15px;
+    }
+    
+    .joystick-container {
+        width: 80px;
+        height: 100px;
+    }
+    
+    .action-buttons {
+        flex-direction: row;
+    }
+}
+
+/* Optimizaciones de scroll */
+@media (max-width: 768px) {
+    * {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .machine-display {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tabs-container {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    
+    .tabs-container::-webkit-scrollbar {
+        display: none;
+    }
+}

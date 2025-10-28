@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yatekañamau Arcade - Aprende Aymara</title>
+    <link rel="stylesheet" href="css/retro.css">
+    <style>
+        body {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 69, 0, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(127, 255, 0, 0.3), transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(255, 215, 0, 0.3), transparent 50%),
+                linear-gradient(135deg, #FF6B35 0%, #F7931E 20%, #FFD700 40%, #7FFF00 60%, #00F5FF 80%, #9370DB 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .wiphala-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            z-index: 0;
+            background: 
+                linear-gradient(45deg, #FF0000 0%, #FF0000 14.28%, 
+                               #FF6B00 14.28%, #FF6B00 28.56%, 
+                               #FFD700 28.56%, #FFD700 42.84%, 
+                               #FFFFFF 42.84%, #FFFFFF 57.12%, 
+                               #7FFF00 57.12%, #7FFF00 71.4%, 
+                               #00F5FF 71.4%, #00F5FF 85.68%, 
+                               #9370DB 85.68%, #9370DB 100%);
+            background-size: 100px 100px;
+            pointer-events: none;
+        }
+        .llama{
+            width: 400px;
+        }
+       
+    </style>
+</head>
+<body>
+    <!-- Patrón Wiphala de fondo -->
+    <div class="wiphala-pattern"></div>
+    
+    
+    
+    <div class="arcade-container">
+        <div class="arcade-machine">
+            <div class="arcade-screen">
+                <!-- Logo animado -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 3em; animation: pulse 2s ease-in-out infinite;"><img src="img/llama.png" class="llama"></div>
+                </div>
+                
+                <div class="arcade-title">YATEKAÑAMAU</div>
+                <div class="arcade-subtitle" style="color: #FF6B35; text-shadow: 0 0 15px #FF6B35;">APRENDE AYMARA JUGANDO</div>
+                
+                <!-- Sistema de XP -->
+                <div class="xp-container" style="border-color: #FFD700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);">
+                    <div class="xp-label" style="color: #FFD700; text-shadow: 0 0 10px #FFD700;">⭐ TU EXPERIENCIA ⭐</div>
+                    <div class="xp-bar" style="border-color: #FFD700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);">
+                        <div class="xp-fill" id="xpFill" style="width: 0%; background: linear-gradient(90deg, #FF6B35, #FFD700, #7FFF00);"></div>
+                        <div class="xp-text" id="xpText">0 / 1000 XP</div>
+                    </div>
+                </div>
+                
+                <!-- Nivel del jugador con mejor diseño -->
+                <div style="margin: 25px 0; padding: 15px; background: rgba(0, 0, 0, 0.7); border: 3px solid #7FFF00; border-radius: 15px; box-shadow: 0 0 20px rgba(127, 255, 0, 0.4);">
+                    <div style="font-family: var(--font-retro); font-size: 1.8em; color: #7FFF00; text-shadow: 0 0 10px #7FFF00;" id="playerLevel">INICIA DESDE EL NIVEL PRINCIPIANTE</div>
+                </div>
+                
+                <!-- Menú Principal -->
+                <nav class="arcade-menu">
+                    <a href="niveles.html" class="arcade-button" data-testid="start-button" style="background: linear-gradient(145deg, #7FFF00, #32CD32); border-color: #7FFF00; color: #000; box-shadow: 0 0 25px rgba(127, 255, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.3);">
+                        ▶ INICIA
+                    </a>
+                    <a href="#records" class="arcade-button" onclick="mostrarRecords(); return false;" style="border-color: #FFD700; color: #FFD700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);">
+                        🏆 RECORDS
+                    </a>
+                    <a href="#options" class="arcade-button" onclick="mostrarOpciones(); return false;" style="border-color: #00F5FF; color: #00F5FF; box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);">
+                        ⚙️ OPCIONES
+                    </a>
+                    <a href="https://forms.gle/uwdNgZKnBfFco1sf7" target="_blank" class="arcade-button" style="border-color: #FF6B35; color: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.4);">
+                        ⭐ CALÍFICANOS
+                    </a>
+                </nav>
+                
+                <!-- Controles decorativos mejorados -->
+                <div class="arcade-controls" style="margin-top: 40px;">
+                    <div class="control-button" style="background: radial-gradient(circle at 30% 30%, #FF6B35, #FF4500); box-shadow: 0 5px 0 #8B0000, 0 8px 25px rgba(255, 69, 0, 0.6);"></div>
+                    <div class="control-button" style="background: radial-gradient(circle at 30% 30%, #7FFF00, #32CD32); box-shadow: 0 5px 0 #228B22, 0 8px 25px rgba(127, 255, 0, 0.6);"></div>
+                    <div class="control-button" style="background: radial-gradient(circle at 30% 30%, #00F5FF, #0088FF); box-shadow: 0 5px 0 #004466, 0 8px 25px rgba(0, 245, 255, 0.6);"></div>
+                    <div class="control-button" style="background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500); box-shadow: 0 5px 0 #885500, 0 8px 25px rgba(255, 215, 0, 0.6);"></div>
+                </div>
+                
+            
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Records mejorado -->
+    <div id="modalRecords" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: linear-gradient(135deg, #1a1a1a, #2a2a2a); padding: 40px; border-radius: 20px; border: 5px solid #FFD700; max-width: 600px; width: 90%; box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);">
+            <h2 style="font-family: 'Press Start 2P', cursive; color: #FFD700; margin-bottom: 30px; font-size: 1.5em; text-shadow: 0 0 15px #FFD700; text-align: center;">🏆 TUS RECORDS</h2>
+            <div id="recordsContent" style="font-family: var(--font-retro); font-size: 1.6em; line-height: 2.5; color: #FFFCF2;"></div>
+            <button onclick="cerrarModal('modalRecords')" class="arcade-button" style="margin-top: 30px; font-size: 1.3em; width: 100%;">VOLVER</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Opciones mejorado -->
+    <div id="modalOptions" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: linear-gradient(135deg, #1a1a1a, #2a2a2a); padding: 40px; border-radius: 20px; border: 5px solid #00F5FF; max-width: 600px; width: 90%; box-shadow: 0 0 50px rgba(0, 245, 255, 0.6);">
+            <h2 style="font-family: 'Press Start 2P', cursive; color: #00F5FF; margin-bottom: 30px; font-size: 1.5em; text-shadow: 0 0 15px #00F5FF; text-align: center;">⚙️ OPCIONES</h2>
+            <div style="font-family: var(--font-retro); font-size: 1.6em; line-height: 2.5;">
+                <label style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; padding: 15px; background: rgba(0, 245, 255, 0.1); border-radius: 10px; border: 2px solid #00F5FF;">
+                    <span style="color: #00F5FF;">🔊 SONIDO:</span>
+                    <input type="checkbox" id="soundToggle" checked style="width: 35px; height: 35px; cursor: pointer;">
+                </label>
+                <label style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; padding: 15px; background: rgba(0, 245, 255, 0.1); border-radius: 10px; border: 2px solid #00F5FF;">
+                    <span style="color: #00F5FF;">✨ EFECTOS:</span>
+                    <input type="checkbox" id="effectsToggle" checked style="width: 35px; height: 35px; cursor: pointer;">
+                </label>
+                <button onclick="resetearProgreso()" class="arcade-button" style="margin-top: 25px; font-size: 1.2em; border-color: #FF4500; color: #FF4500; width: 100%;">
+                    🔄 RESETEAR PROGRESO
+                </button>
+            </div>
+            <button onclick="cerrarModal('modalOptions')" class="arcade-button" style="margin-top: 30px; font-size: 1.3em; width: 100%;">VOLVER</button>
+        </div>
+    </div>
+
+    <script src="script/xp-system.js"></script>
+</body>
+</html>

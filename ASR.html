@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ay">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aymara Aru Yatiqaña - Prueba de Pronunciación Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/asr.css">
+    <link rel="stylesheet" href="css/retro.css">
+    <link rel="stylesheet" href="css/niveles.css">
+    <link rel="stylesheet" href="css/arcade-machine.css">
+</head>
+<body>
+    <div class="arcade-machine-full">
+        <a href="principiante.html" class="back-button" style="position: fixed; top: 20px; left: 20px; z-index: 1000;">← PRINCIPIANTE</a>
+        <div class="machine-cabinet">
+            <!-- Luces decorativas -->
+            <div class="machine-lights">
+                <div class="machine-light"></div>
+                <div class="machine-light"></div>
+                <div class="machine-light"></div>
+                <div class="machine-light"></div>
+                <div class="machine-light"></div>
+            </div>
+
+            <!-- Pantalla -->
+            <div class="machine-display">
+                <div class="screen-content">
+                    <h1>YATEKAÑAMAU</h1>
+                    <div class="subtitle">Prueba de Pronunciación Aymara</div>
+
+                    <!-- Marcador -->
+                    <div class="score-board">
+                        <div class="score-item">
+                            <div class="score-label">CORRECTAS</div>
+                            <div class="score-value" id="correctCount">0</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-label">INCORRECTAS</div>
+                            <div class="score-value" id="incorrectCount">0</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-label">PROGRESO</div>
+                            <div class="score-value" id="progress" style="font-size: 1.8em;">0/12</div>
+                        </div>
+                    </div>
+
+                    <!-- Desafío -->
+                    <div class="challenge-card">
+                        <div class="challenge-label">▶ PRONUNCIA ESTA PALABRA:</div>
+                        <div class="challenge-word" id="challengeWord">Kamisaki</div>
+                        <div class="challenge-translation" id="challengeTranslation">Hola / Buenos días</div>
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="result-box">
+                        <div class="result-header">
+                            <div class="result-title">TU PRONUNCIACIÓN:</div>
+                            <div class="result-status waiting" id="status">ESPERANDO...</div>
+                        </div>
+                        <div class="transcript" id="transcript">
+                            Presiona el botón verde y habla claro...
+                        </div>
+                        <div class="feedback" id="feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Lista de palabras -->
+                    <div class="word-list">
+                        <h3>📚 PALABRAS DE LA PRUEBA</h3>
+                        <div class="word-grid" id="wordGrid"></div>
+                    </div>
+
+                    <!-- Mensaje de completado -->
+                    <div class="completion-message" id="completionMessage">
+                        <div class="completion-icon">🏆</div>
+                        <div class="completion-title">¡SUMA! ¡EXCELENTE!</div>
+                        <div style="font-family: var(--font-retro); font-size: 1.8em; margin: 15px 0;">
+                            Has completado la prueba
+                        </div>
+                        <div style="font-family: var(--font-retro); font-size: 2em;">
+                            PUNTUACIÓN: <span id="finalScore"></span>
+                        </div>
+                        <button class="btn-restart" onclick="restartTest()">
+                            🔄 VOLVER A INTENTAR
+                        </button>
+                    </div>
+
+                    <div class="alert">
+                        <div class="alert-text">
+                            💡 <strong>CONSEJO:</strong> Habla claro y despacio. Funciona mejor en Chrome. El sistema escucha después de presionar el botón.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de controles -->
+            <div class="machine-controls-panel">
+                <!-- Joystick decorativo -->
+                <div class="joystick-container">
+                    <div class="joystick-base"></div>
+                    <div class="joystick-stick">
+                        <div class="joystick-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="action-buttons">
+                    <button class="action-button btn-speak" id="speakBtn" onclick="toggleRecognition()">
+                        🎙️<br>HABLAR
+                    </button>
+                    <button class="action-button btn-skip" onclick="skipWord()">
+                        ⏭️<br>SALTAR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/asr.js"></script>
+</body>
+</html>

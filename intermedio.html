@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel Intermedio - Yatekañamau</title>
+    <link rel="stylesheet" href="css/retro.css">
+    <link rel="stylesheet" href="css/niveles.css">
+    <link rel="stylesheet" href="css/arcade-machine.css">
+    <style>
+        .niv-lla{
+            width: 100px;
+            height: 150px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="nivel-intermedio">
+<script>
+// Verificar si el nivel está desbloqueado
+window.addEventListener('DOMContentLoaded', () => {
+    if (typeof isLevelUnlocked !== 'undefined' && !isLevelUnlocked('intermedio')) {
+        alert('¡Este nivel está bloqueado! Primero debes aprobar el examen del Nivel Principiante.');
+        window.location.href = 'niveles.html';
+    }
+});
+</script>
+    <div class="nivel-container">
+        <!-- Botón de regreso -->
+        <a href="niveles.html" class="back-button" style="position: fixed; top: 20px; left: 20px; z-index: 1000;">← NIVELES</a>
+        
+        <!-- Header del nivel -->
+        <div class="nivel-header intermedio">
+            <div class="nivel-titulo"><img src="img/llin.png" class="niv-lla"> NIVEL INTERMEDIO</div>
+            <div class="nivel-xp" id="nivelXP">0 / 400 XP</div>
+        </div>
+        
+        <!-- Pestañas -->
+        <div class="tabs-container">
+            <button class="tab-button active" data-tab="lecciones" data-testid="lecciones-tab">📚 LECCIONES</button>
+            <button class="tab-button" data-tab="juegos" data-testid="juegos-tab">🎮 JUEGOS</button>
+            <button class="tab-button" data-tab="examen" data-testid="examen-tab">📝 EXAMEN</button>
+        </div>
+        
+        <!-- Contenido: LECCIONES -->
+        <div id="lecciones-content" class="tab-content active">
+            <div class="arcade-lesson-machine intermedio">
+                <div class="machine-screen" id="lessonScreen">
+                    <!-- El contenido se genera dinámicamente -->
+                     
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contenido: JUEGOS -->
+        <div id="juegos-content" class="tab-content">
+            <div class="games-grid">
+                <div class="game-card" onclick="alert('Juego 1: Elección Contextual - Próximamente')">
+                    <span class="game-icon">🎯</span>
+                    <h3 class="game-title">ELECCIÓN CONTEXTUAL</h3>
+                    <p class="game-description">Selecciona el demostrativo correcto</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 2: Conjugación - Próximamente')">
+                    <span class="game-icon">📝</span>
+                    <h3 class="game-title">CONJUGACIÓN</h3>
+                    <p class="game-description">Practica verbos en presente</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 3: Tiempo Pasado - Próximamente')">
+                    <span class="game-icon">⏰</span>
+                    <h3 class="game-title">TIEMPO PASADO</h3>
+                    <p class="game-description">Conjuga verbos en pasado</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 4: Conversación - Próximamente')">
+                    <span class="game-icon">💬</span>
+                    <h3 class="game-title">DIÁLOGOS</h3>
+                    <p class="game-description">Completa conversaciones</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 5: Preguntas - Próximamente')">
+                    <span class="game-icon">❓</span>
+                    <h3 class="game-title">PREGUNTAS</h3>
+                    <p class="game-description">Practica preguntas avanzadas</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 6: Comidas - Próximamente')">
+                    <span class="game-icon">🍲</span>
+                    <h3 class="game-title">COMIDAS TÍPICAS</h3>
+                    <p class="game-description">Identifica platos aymaras</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 7: Cultura - Próximamente')">
+                    <span class="game-icon">🌄</span>
+                    <h3 class="game-title">CULTURA</h3>
+                    <p class="game-description">Aprende tradiciones</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 8: Meses - Próximamente')">
+                    <span class="game-icon">📅</span>
+                    <h3 class="game-title">MESES DEL AÑO</h3>
+                    <p class="game-description">Ordena los meses</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 9: Fonética - Próximamente')">
+                    <span class="game-icon">🔊</span>
+                    <h3 class="game-title">FONÉTICA</h3>
+                    <p class="game-description">Identifica sonidos</p>
+                </div>
+                
+                <div class="game-card" onclick="alert('Juego 10: Articulación - Próximamente')">
+                    <span class="game-icon">👄</span>
+                    <h3 class="game-title">ARTICULACIÓN</h3>
+                    <p class="game-description">Practica pronunciación</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contenido: EXAMEN -->
+        <div id="examen-content" class="tab-content">
+            <div class="exam-container">
+                <div class="exam-intro">
+                    <h2>📝 EXAMEN FINAL - NIVEL INTERMEDIO</h2>
+                    <p>Evalúa todo lo que has aprendido</p>
+                    <p style="color: #FF4500; font-weight: bold;">25 preguntas | 75% para aprobar</p>
+                    <p>¡Completa todas las unidades antes del examen!</p>
+                    <button class="exam-start-btn" onclick="nivelSystem.startExam()" data-testid="start-exam-btn">COMENZAR EXAMEN</button>
+                </div>
+                <div id="exam-questions" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script/xp-system.js"></script>
+    <script src="script/nivel-system.js"></script>
+    <script src="script/games-system.js"></script>
+    <script src="script/intermedio.js"></script>
+    <script>
+        // Inicializar sistema del nivel
+        window.addEventListener('DOMContentLoaded', () => {
+            nivelSystem = new NivelSystem('intermedio');
+            nivelSystem.showUnitsMenu();
+            
+            // Actualizar XP del nivel
+            const progress = xpSystem.getProgress();
+            const intermedioProgress = progress.intermedio || {};
+            const completedUnits = Object.values(intermedioProgress).filter(v => v).length;
+            const nivelXP = completedUnits * 40;
+            
+            document.getElementById('nivelXP').textContent = `${nivelXP} / 400 XP`;
+        });
+    </script>
+
+</body>
+</html>
+

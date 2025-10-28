@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niveles-Yatekañamau Arcade - Aprende Aymara</title>
+    <link rel="stylesheet" href="css/retro.css">
+    <link rel="stylesheet" href="css/niveles.css">
+    <style>
+        .levels-world {
+            min-height: 100vh;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(0, 245, 255, 0.03) 0px,
+                    transparent 2px,
+                    transparent 20px,
+                    rgba(0, 245, 255, 0.03) 22px
+                ),
+                linear-gradient(180deg, #0D0208 0%, #1a0f1a 50%, #0D0208 100%);
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-family: var(--font-retro);
+            font-size: 1.5em;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: 3px solid white;
+            border-radius: 10px;
+            text-decoration: none;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: white;
+            color: black;
+            transform: translateX(-5px);
+        }
+        
+        .worlds-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 40px;
+        }
+        
+        .world-title {
+            font-family: var(--font-pixel);
+            font-size: 2.6em;
+            color: var(--retro-neon);
+            text-shadow: 0 0 20px var(--retro-neon);
+            margin-bottom: 60px;
+        }
+        
+        .worlds-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            margin-bottom: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Estilos por nivel */
+        .world-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 5px solid;
+            border-radius: 20px;
+            padding: 40px 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+            min-height: 420px;
+        }
+        
+        .world-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .world-card:hover::before {
+            top: -60%;
+            left: -60%;
+        }
+        
+        .world-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Principiante - Verde/Amarillo */
+        .world-principiante {
+            border-color: var(--principiante-primary);
+            background: linear-gradient(135deg, rgba(127, 255, 0, 0.1), rgba(255, 215, 0, 0.1));
+        }
+        
+        .world-principiante:hover {
+            box-shadow: 0 20px 50px rgba(127, 255, 0, 0.4);
+        }
+        
+        /* Intermedio - Rojo/Naranja */
+        .world-intermedio {
+            border-color: var(--intermedio-primary);
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), rgba(255, 165, 0, 0.1));
+        }
+        
+        .world-intermedio:hover {
+            box-shadow: 0 20px 50px rgba(255, 69, 0, 0.4);
+        }
+        
+        /* Avanzado - Azul/Morado */
+        .world-avanzado {
+            border-color: var(--avanzado-primary);
+            background: linear-gradient(135deg, rgba(65, 105, 225, 0.1), rgba(147, 112, 219, 0.1));
+        }
+        
+        .world-avanzado:hover {
+            box-shadow: 0 20px 50px rgba(65, 105, 225, 0.4);
+        }
+        
+        /* Otros - Cyan */
+        .world-otros {
+            border-color: #3498db;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.1));
+        }
+        
+        .world-otros:hover {
+            box-shadow: 0 20px 50px rgba(52, 152, 219, 0.4);
+        }
+        
+        .world-icon {
+            font-size: 5.5em;
+            margin-bottom: 25px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .world-name {
+            font-family: var(--font-pixel);
+            font-size: 1.7em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .world-principiante .world-name { color: var(--principiante-primary); }
+        .world-intermedio .world-name { color: var(--intermedio-primary); }
+        .world-avanzado .world-name { color: var(--avanzado-primary); }
+        .world-otros .world-name { color: #3498db; }
+        
+        .world-description {
+            font-family: var(--font-retro);
+            font-size: 1.5em;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .world-stats {
+            font-family: var(--font-retro);
+            font-size: 1.4em;
+            color: #FFD700;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .world-units {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .world-units li {
+            font-family: var(--font-retro);
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #ddd;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .world-units li::before {
+            color: #FFD700;
+            margin-right: 10px;
+        }
+        
+        .locked {
+            opacity: 0.99;
+            filter: grayscale(30%) brightness(0.7);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .locked::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5em;
+        }
+        
+        /* Para pantallas extra grandes (1600px+) */
+        @media (min-width: 1600px) {
+            .worlds-container {
+                max-width: 1600px;
+                padding: 0 60px;
+            }
+            
+            .worlds-grid {
+                max-width: 1400px;
+                gap: 60px;
+            }
+            
+            .world-card {
+                padding: 50px 40px;
+                min-height: 460px;
+            }
+        }
+        
+        /* Para laptops grandes (1200px - 1599px) */
+        @media (max-width: 1599px) and (min-width: 1200px) {
+            .worlds-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 45px;
+            }
+        }
+        
+        /* Para laptops medianos (1024px - 1199px) */
+        @media (max-width: 1199px) and (min-width: 1024px) {
+            .worlds-container {
+                max-width: 1200px;
+                padding: 0 30px;
+            }
+            
+            .worlds-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .world-card {
+                padding: 35px 30px;
+            }
+        }
+        
+        /* Para tablets (768px - 1023px) */
+        @media (max-width: 1023px) and (min-width: 768px) {
+            .world-title {
+                font-size: 2em;
+            }
+            
+            .worlds-container {
+                padding: 0 30px;
+            }
+            
+            .worlds-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+            
+            .world-icon {
+                font-size: 4.5em;
+            }
+            
+            .world-name {
+                font-size: 1.4em;
+            }
+            
+            .world-description {
+                font-size: 1.3em;
+            }
+            
+            .niv-lla {
+                width: 200px;
+                height: 280px;
+            }
+        }
+        
+        /* Para móviles (menos de 768px) */
+        @media (max-width: 767px) {
+            .worlds-container {
+                padding: 0 15px;
+            }
+            
+            .world-title {
+                font-size: 1.5em;
+                margin-bottom: 40px;
+            }
+            
+            .worlds-grid {
+                grid-template-columns: 1fr; /* VUELVE A 1 COLUMNA */
+                gap: 30px;
+            }
+            
+            .world-card {
+                padding: 30px 25px;
+                min-height: auto;
+            }
+            
+            .world-icon {
+                font-size: 3.5em;
+            }
+            
+            .world-name {
+                font-size: 1.2em;
+            }
+            
+            .world-description {
+                font-size: 1.2em;
+            }
+            
+            .world-stats {
+                font-size: 1.2em;
+            }
+            
+            .world-units li {
+                font-size: 1.1em;
+            }
+            
+            .niv-lla {
+                width: 180px;
+                height: 250px;
+            }
+        }
+        
+        /* Para móviles pequeños (menos de 480px) */
+        @media (max-width: 480px) {
+            .world-title {
+                font-size: 1.2em;
+            }
+            
+            .world-card {
+                padding: 25px 20px;
+            }
+            
+            .world-icon {
+                font-size: 3em;
+            }
+            
+            .world-name {
+                font-size: 1.1em;
+            }
+            
+            .world-description {
+                font-size: 1.1em;
+            }
+            
+            .niv-lla {
+                width: 150px;
+                height: 220px;
+            }
+        }
+        
+        /* Modo horizontal en móviles */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .worlds-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .world-card {
+                padding: 25px 20px;
+                min-height: auto;
+            }
+            
+            .world-icon {
+                font-size: 3em;
+                margin-bottom: 15px;
+            }
+        }
+        .niv-lla{
+            width: 260px;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="levels-world">
+        <a href="index.html" class="back-button">VOLVER AL MENU PRINCIPAL</a>
+        
+        <div class="worlds-container">
+            <div class="world-title">SELECCIONA TU NIVEL</div>
+            
+            <div class="worlds-grid">
+                <!-- Nivel Principiante -->
+                <a href="principiante.html" class="world-card world-principiante" data-testid="principiante-level">
+                    <span class="world-icon"><img src="img/llpri.png" class="niv-lla"></span>
+                    <h2 class="world-name">PRINCIPIANTE</h2>
+                    <p class="world-description">Comienza tu aventura en el idioma Aymara</p>
+                    <div class="world-stats">
+                        <span id="stats-principiante">0/10 UNIDADES</span>
+                    </div>
+                    <ul class="world-units">
+                        <li>Numeros (1-100)</li>
+                        <li>Alfabeto</li>
+                        <li>Saludos</li>
+                        <li>Pronombres</li>
+                        <li>Colores</li>
+                        <li>Nombres Propios y Comunes</li>
+                        <li>Plural con -naka</li>
+                        <li>Comidas</li>
+                        <li>Días de la Semana</li>
+                        <li>Preguntas Básicas</li>
+                    </ul>
+                </a>
+                
+                <!-- Nivel Intermedio -->
+                <a href="intermedio.html" class="world-card world-intermedio" data-testid="intermedio-level">
+                    <span class="world-icon"><img src="img/llin.png" class="niv-lla"></span>
+                    <h2 class="world-name">INTERMEDIO</h2>
+                    <p class="world-description">Expande tu conocimiento del Aymara</p>
+                    <div class="world-stats">
+                        <span id="stats-intermedio">0/10 UNIDADES</span>
+                    </div>
+                    <ul class="world-units">
+                        <li>Pronombres Demostrativos</li>
+                        <li>Verbos (Presente)</li>
+                        <li>Verbos (Pasado)</li>
+                        <li>Conversación Intermedia</li>
+                        <li>Preguntas Complejas</li>
+                        <li>Meses</li>
+                    </ul>
+                </a>
+                
+                <!-- Nivel Avanzado -->
+                <a href="avanzado.html" class="world-card world-avanzado" data-testid="avanzado-level">
+                    <span class="world-icon"><img src="img/llav.png" class="niv-lla"></span>
+                    <h2 class="world-name">AVANZADO</h2>
+                    <p class="world-description">Domina el idioma Aymara</p>
+                    <div class="world-stats">
+                        <span id="stats-avanzado">0/3 UNIDADES</span>
+                    </div>
+                    <ul class="world-units">
+                        <li>Verbos Complejos (Efectividad)</li>
+                        <li>Verbos Complejos (Aspecto y modo)</li>
+                        <li>Conversación Avanzada</li>
+                    </ul>
+                </a>
+                
+                <!-- Otros: Datos Curiosos y Cultura -->
+                <a href="otros.html" class="world-card world-otros" data-testid="otros-level">
+                    <span class="world-icon"><img src="img/fab.png" class="niv-lla"></span>
+                    <h2 class="world-name">DATOS CURIOSOS Y CULTURA</h2>
+                    <p class="world-description">Descubre la rica cultura boliviana y Aymara</p>
+                    <ul class="world-units">
+                        <li>Datos Curiosos</li>
+                        <li>Himnos en Aymara</li>
+                        <li>Fabulas</li>
+                        <li>Pensamientos</li>
+                        <li>Stickers</li>
+                    </ul>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script/xp-system.js"></script>
+    <script>
+        // Actualizar estad\u00edsticas de progreso
+       window.addEventListener('DOMContentLoaded', () => {
+        const progress = xpSystem.getProgress();
+        
+        // Contar unidades completadas por nivel
+        const niveles = ['principiante', 'intermedio', 'avanzado'];
+        const totales = { principiante: 10, intermedio: 10, avanzado: 3 };
+        
+        niveles.forEach(nivel => {
+            let completadas = 0;
+            if (progress[nivel]) {
+                completadas = Object.values(progress[nivel]).filter(v => v).length;
+            }
+            
+            const statElement = document.getElementById(`stats-${nivel}`);
+            if (statElement) {
+                statElement.textContent = `${completadas}/${totales[nivel]} UNIDADES`;
+            }
+        });
+        
+        // ========== BLOQUEAR NIVELES ==========
+        const nivelesCards = {
+            intermedio: document.querySelector('[data-testid="intermedio-level"]'),
+            avanzado: document.querySelector('[data-testid="avanzado-level"]')
+        };
+        
+        Object.keys(nivelesCards).forEach(nivel => {
+            const card = nivelesCards[nivel];
+            if (!card) return;
+            
+            if (!isLevelUnlocked(nivel)) {
+                // Bloquear el nivel
+                card.classList.add('locked');
+                card.style.pointerEvents = 'none';
+                card.style.opacity = '0.5';
+                card.style.cursor = 'not-allowed';
+                
+                // Agregar candado
+                const lockIcon = document.createElement('div');
+                lockIcon.innerHTML = '🔒';
+                lockIcon.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 5em;
+                    z-index: 10;
+                `;
+                card.style.position = 'relative';
+                card.appendChild(lockIcon);
+                
+                // Mensaje de cómo desbloquear
+                const mensaje = document.createElement('div');
+                if (nivel === 'intermedio') {
+                    mensaje.textContent = 'Aprueba el examen del Nivel Principiante';
+                } else if (nivel === 'avanzado') {
+                    mensaje.textContent = 'Aprueba el examen del Nivel Intermedio';
+                }
+                mensaje.style.cssText = `
+                    position: absolute;
+                    bottom: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(255, 0, 0, 0.8);
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 10px;
+                    font-family: var(--font-retro);
+                    font-size: 1.2em;
+                    text-align: center;
+                    z-index: 11;
+                    white-space: nowrap;
+                `;
+                card.appendChild(mensaje);
+                
+                // Prevenir click
+                card.onclick = (e) => {
+                    e.preventDefault();
+                    alert(mensaje.textContent);
+                    return false;
+                };
+            }
+        });
+    });
+    </script>
+</body>
+</html>
+

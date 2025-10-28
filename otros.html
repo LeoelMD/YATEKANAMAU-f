@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎭 Datos Curiosos y Cultura - Yatekañamau</title>
+    <link rel="stylesheet" href="css/retro.css">
+    <link rel="stylesheet" href="css/niveles.css">
+    <style>
+        .cultura-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cultura-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .cultura-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.5);
+            border-color: #FFD700;
+        }
+        
+        .cultura-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .cultura-title {
+            font-family: var(--font-pixel);
+            font-size: 1.5em;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .cultura-description {
+            font-family: var(--font-retro);
+            font-size: 1.3em;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .content-section {
+            background: rgba(0, 0, 0, 0.8);
+            border: 5px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 30px auto;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .content-section h2 {
+            font-family: var(--font-pixel);
+            font-size: 2em;
+            color: #3498db;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .content-section p, .content-section li {
+            font-family: var(--font-retro);
+            font-size: 1.4em;
+            color: #FFFCF2;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        
+        .content-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .content-section li::before {
+            content: '▶ ';
+            color: #FFD700;
+            margin-right: 10px;
+        }
+        .indent {
+            display: inline-block;
+            padding-left: 60px;
+        }
+        
+        .chorus {
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .indent-medium {
+            display: inline-block;
+            padding-left: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nivel-container">
+        <!-- Botón de regreso -->
+        <a href="niveles.html" class="back-button" style="position: fixed; top: 20px; left: 20px; z-index: 1000;">← NIVELES</a>
+        
+        <!-- Header -->
+        <div class="nivel-header" style="border-color: #3498db;">
+            <div class="nivel-titulo" style="color: #3498db;">🎭 DATOS CURIOSOS Y CULTURA</div>
+            <div style="font-family: var(--font-retro); font-size: 1.5em; color: #FFD700; margin-top: 10px;">
+                Descubre la riqueza de la cultura Aymara
+            </div>
+        </div>
+        
+        <!-- Grid de secciones -->
+        <div class="cultura-grid" id="mainGrid">
+            <div class="cultura-card" onclick="showSection('datos')">
+                <span class="cultura-icon">💡</span>
+                <h3 class="cultura-title">DATOS CURIOSOS</h3>
+                <p class="cultura-description">Descubre hechos fascinantes sobre el idioma y cultura Aymara</p>
+            </div>
+            
+            <div class="cultura-card" onclick="showSection('himnos')">
+                <span class="cultura-icon">🎵</span>
+                <h3 class="cultura-title">HIMNOS EN AYMARA</h3>
+                <p class="cultura-description">Himnos y canciones tradicionales traducidas al Aymara</p>
+            </div>
+            
+            <div class="cultura-card" onclick="showSection('fabulas')">
+                <span class="cultura-icon">📖</span>
+                <h3 class="cultura-title">FÁBULAS</h3>
+                <p class="cultura-description">Historias tradicionales del pueblo Aymara</p>
+            </div>
+            
+            <div class="cultura-card" onclick="showSection('pensamientos')">
+                <span class="cultura-icon">💭</span>
+                <h3 class="cultura-title">PENSAMIENTOS</h3>
+                <p class="cultura-description">Proverbios y sabiduría ancestral Aymara</p>
+            </div>
+            
+        </div>
+        
+        <!-- Secciones de contenido -->
+        <div id="datos" class="content-section">
+            <button class="control-btn" onclick="backToGrid()" style="margin-bottom: 20px;">← VOLVER</button>
+            <h2>💡 DATOS CURIOSOS</h2>
+            <div style="text-align: left;">
+                <p><strong>¿Sabías que...?</strong></p>
+                <ul>
+                    <li>El Aymara es uno de los idiomas más antiguos de América del Sur</li>
+                    <li>Más de 2 millones de personas hablan Aymara en Bolivia, Perú y Chile</li>
+                    <li>El Aymara tiene una estructura gramatical única que expresa evidencialidad</li>
+                    <li>La bandera Wiphala tiene 7 colores que representan la cosmovisión Aymara</li>
+                    <li>El sistema numérico Aymara es decimal, similar al español</li>
+                    <li>En Aymara no existe el concepto de "ser" y "estar" separados</li>
+                    <li>El Aymara es un idioma aglutinante: las palabras se forman agregando sufijos</li>
+                    <li>La cultura Aymara tiene más de 3,000 años de antigüedad</li>
+                </ul>
+                <p style="margin-top: 30px; color: #FFD700;"><strong>¡El Aymara es un tesoro lingüístico de nuestro continente!</strong></p>
+            </div>
+        </div>
+        
+        <div id="himnos" class="content-section">
+            <button class="control-btn" onclick="backToGrid()" style="margin-bottom: 20px;">← VOLVER</button>
+            <h2>🎵 HIMNOS EN AYMARA</h2>
+            <div style="text-align: left;">
+                <p><strong>Himno Nacional de Bolivia en Aymara</strong></p>
+                <p style="font-style: italic; color: #00F5FF;">
+                    <p>
+                        <span class="title">QULLANA SUYUNA Q'UCHUPA</span>
+                        <br><br><br>
+                        Qullana suyu... markaxa utt'atawa
+                        <br>
+                        Jiwasana amtasaxa phuqhasiwa...
+                        <br>
+                        Qhispiyatawa, qhispiyatawa aka uraqi
+                        <br>
+                        T'aqhisina jakañaxa tukusiwa.
+                        <br>
+                        <span class="indent">Wasuruxa ch'axwañana sarnaqtana</span>
+                        <br>
+                        <span class="indent">Axsaraña awqasiñanaka taypina</span>
+                        <br>
+                        <span class="indent">// Jichhaxa uka chäxwañata mistusina,</span>
+                        <br>
+                        <span class="indent">Kusisisa taqiniwa q'uchuñan//</span>
+                        <br>
+                        <span class="chorus">Markasana, jach'a sutipa,</span>
+                        <br>
+                        <span class="chorus">Qhana suma k'ajañapa imañani</span>
+                        <br>
+                        <span class="chorus">Sutipxaru iyawa sapxañani</span>
+                        <br>
+                        <span class="chorus">// Jiwañani janira t'aqhiskasina//</span>
+                        <br>
+                        <span class="indent-medium">Wiñayawa ch'axwiriru amtañani,</span>
+                        <br>
+                        <span class="indent-medium">Qamasampi wila wartawipata,</span>
+                        <br>
+                        <span class="indent-medium">Ch'amampiwa saykatasa atipt'apxi</span>
+                        <br>
+                        <span class="indent-medium">Suyusanx kusisita qamañani,</span>
+                        <br>
+                        Qalaruwa sutipaxa qillqantata,
+                        <br>
+                        Wiñaya wiñayapana uñt'ayata
+                        <br>
+                        //wasitata arunakaxa q'uchuspana:
+                        <br>
+                        Qhisphiyatw∗. Qhisphiyatawa qhisphitawa//
+                        <br><br>
+                        <span class="indent"><span class="chorus">Markasana, jach'a sutipa,......|</span></span>
+                    </p>
+                </p>
+                <p style="margin-top: 20px;">Los himnos traducidos al Aymara preservan la identidad cultural y permiten que las nuevas generaciones conecten con sus raíces.</p>
+            </div>
+        </div>
+        
+        <div id="fabulas" class="content-section">
+            <button class="control-btn" onclick="backToGrid()" style="margin-bottom: 20px;">← VOLVER</button>
+            <h2>📖 FÁBULAS AYMARAS</h2>
+            <div style="text-align: left;">
+                
+                <!-- Fábula 1: El Viento y el Sol -->
+                <div style="margin-bottom: 50px;">
+                    <p style="text-align: center; font-size: 1.8em; color: #3498db; font-weight: bold;">Thayampita willkampita</p>
+                    
+                    <!-- Imagen de la fábula -->
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="img/El-Viento-y-el-Sol.jpg" alt="Thayampita willkampita" style="max-width: 100%; height: auto; border: 3px solid #3498db; border-radius: 10px;">
+                    </div>
+                    
+                    <!-- Texto en Aymara -->
+                    <div style="margin: 20px 0;">
+                        <p>Mä kutixa, thayampi willkampiwa mä yant'awi amtapxatayna, paninitxa kawkirisa wali jila ch'amani uka yatiñataki.</p>
+                        
+                        <p>- Yant'awi urusti mä jaqiwa thakhinjama uñstantayna, ukata thayaxa satayna:</p>
+                        
+                        <p>¿Uñjtati khä yaqullani jaqiruxa? Khithitima aparkani ukawa atipirinïxa.</p>
+                        
+                        <p>- Thayawa nayraqata yant'atayna, q'ixu q'ixu thayjamawa phust'atayna. Jaqixa jark'aqasiñatakixa wali phust'kana ukhaxa, juk'ampi yaqullapa katthapísitayna.</p>
+                        
+                        <p>- Thayaxa, q'ala ch'ulurantataxa, janiwa phust'qhatayñati. Ukata willkawa, jani kuna unxtayasa walipuni junt'utatatqyna.</p>
+                        
+                        <p>- Jaqixa walipuniwa jump'iña qallantatayna, ukata jani junt'uru ch'urkhisiña yatxasaxa, yaqallupa thatsusxatayna. Ukata willkaxa atipiñi utt'ayataxatayna.</p>
+                        
+                        <p style="margin-top: 20px; color: #FFD700; text-align: center; font-style: italic;"><strong>Yatiñaniñawa ch'amatsipana askixa</strong></p>
+                    </div>
+                    
+                    <!-- Título en Español -->
+                    <p style="text-align: center; font-size: 1.8em; color: #3498db; font-weight: bold; margin-top: 40px;">El Viento y el Sol</p>
+                    
+                    <!-- Texto en Español -->
+                    <div style="margin: 20px 0;">
+                        <p>En cierta ocasión, el Viento y el Sol apostaron para saber cuál de los dos era el más fuerte.</p>
+                        
+                        <p>En aquel preciso instante apareció un hombre a lo largo del camino. Entonces, el viento dijo:</p>
+                        
+                        <p>-¿Ves aquel hombre con su capa? Quien logre quitársela será el vencedor:</p>
+                        
+                        <p>El Viento probó primero y sopló como el huracán. El hombre, para defenderse, se abrigó mejor y, cuanto más fuerte soplaba, tanto más se sujetaba la capa.</p>
+                        
+                        <p>El Viento, totalmente desalentado, dejó de soplar. El Sol entonces, sin hacer ruido, envió sus cálidos rayos con más ardor que nunca.</p>
+                        
+                        <p>El hombre empezó a sudar, y no pudiendo resistir el calor se quitó la capa. Entonces el Sol fue declarado vencedor.</p>
+                        
+                        <p style="margin-top: 20px; color: #FFD700; text-align: center; font-weight: bold; font-style: italic;">Más vale maña que fuerza.</p>
+                    </div>
+                </div>
+                
+                <hr style="border: 2px solid #3498db; margin: 40px 0;">
+                
+                <!-- Fábula 2: La gallina de los huevos de oro -->
+                <div style="margin-bottom: 50px;">
+                    <p style="text-align: center; font-size: 1.8em; color: #3498db; font-weight: bold;">Quri k'awniri wallpa</p>
+                    
+                    <!-- Imagen de la fábula -->
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="img/La-Gallina-de-los-Huevos-de-Oro.jpg" alt="Quri k'awniri wallpa" style="max-width: 100%; height: auto; border: 3px solid #3498db; border-radius: 10px;">
+                    </div>
+                    
+                    <!-- Texto en Aymara -->
+                    <div style="margin: 20px 0;">
+                        <p>Mä uyunxa mä quri k'awniri wallpawa utjana.</p>
+                        
+                        <p>- Jaqipaxa, sapa armirjawa irthapiritayna, ukata wali jila chaniruwa alqiritayna ukata sasitayna:</p>
+                        
+                        <p>- Wallpana k'awnapaxa quritachixa, manqha k'awnañapanxa walijt'ata quriwa utjpacha.</p>
+                        
+                        <p>- Ukhama amtasinxa, wallparu katusawa jiwt'ayatayna, juk'a pachata qamiriru tukxañataki; manqha puraka uñantasaxa taqpacha wallpanakantima utjkixa kipkakiskataynawa, ukhakiwa jani wali luratapata amuyasitayna.</p>
+                        
+                        <p>- ¡Nayana lurataxasti lurataxawa, jakiri wallpajampixa kusisitayatwa sapüruwa mä quri k'awna churitana! ukhama uka wali qullqi muniri jaqixa satayna.</p>
+                        
+                        <p style="margin-top: 20px; color: #FFD700; text-align: center; font-style: italic;"><strong>Mich'a chuymanixa,<br>janiwa ikthapiñanikiti.</strong></p>
+                    </div>
+                    
+                    <!-- Título en Español -->
+                    <p style="text-align: center; font-size: 1.8em; color: #3498db; font-weight: bold; margin-top: 40px;">La gallina de los huevos de oro</p>
+                    
+                    <!-- Texto en Español -->
+                    <div style="margin: 20px 0;">
+                        <p>Había en un corral una gallina que ponía huevos de oro. Su dueño, que todas las mañanas los recogía y vendía a buen precio, díjose entonces:</p>
+                        
+                        <p>Si los huevos de la gallina son de oro, las entrañas, donde se forman, deben contener oro en abundancia.</p>
+                        
+                        <p>Acto seguido, mató a la gallina creyendo hacerse rico en poco tiempo; pero al comprobar que las entrañas eran como las de todas las gallinas, comprendió que había cometido un irreparable error.</p>
+                        
+                        <p>-¡Bien merecido tengo el chasco, pues feliz estaba con mi gallinita viva que me daba un huevo todo los días!, exclamó el ambicioso, presa de honda frustración.</p>
+                        
+                        <p style="margin-top: 20px; color: #FFD700; text-align: center; font-weight: bold; font-style: italic;">Corazón codicioso,<br>no tiene reposo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="pensamientos" class="content-section">
+            <button class="control-btn" onclick="backToGrid()" style="margin-bottom: 20px;">← VOLVER</button>
+            <h2>💭 PENSAMIENTOS Y PROVERBIOS</h2>
+            <div style="text-align: left;">
+                <ul>
+                    <li>"Janiw mä jaqix utjkiti, wali jaqinakaw utji" - No existe una sola persona, sino muchas personas juntas</li>
+                    <li>"Suma qamaña" - Vivir bien, el principio fundamental Aymara</li>
+                    <li>"Ayni" - La reciprocidad y ayuda mutua</li>
+                    <li>"Pacha" - El tiempo-espacio, concepto integral de la cosmovisión</li>
+                    <li>"Jach'a uru" - El gran día, momento de celebración</li>
+                </ul>
+                <p style="margin-top: 30px; color: #FFD700;">
+                    <strong>La sabiduría Aymara nos enseña valores de comunidad, respeto y equilibrio con la naturaleza.</strong>
+                </p>
+            </div>
+        </div>
+        
+        
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Ocultar grid
+            document.getElementById('mainGrid').style.display = 'none';
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+        }
+        
+        function backToGrid() {
+            // Mostrar grid
+            document.getElementById('mainGrid').style.display = 'grid';
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
